@@ -64,7 +64,7 @@ export default class ProductDetails {
       <div class="product-image-wrapper">
         <img
           class="divider"
-          src="${product.Image}"
+          src="${product.Images.PrimaryLarge}"
           alt="${product.Name}"
         />
         ${

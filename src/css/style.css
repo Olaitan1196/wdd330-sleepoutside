@@ -293,3 +293,40 @@ footer {
 .hide {
   display: none;
 }
+
+/* category signs on the home page */
+.category-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.category-grid a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.category-grid img {
+  width: 100%;
+  max-width: 140px;
+  height: auto;
+}
+
+.category-grid h3 {
+  margin: 0.5rem 0 0;
+}
+
+@media (min-width: 700px) {
+  .category-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
