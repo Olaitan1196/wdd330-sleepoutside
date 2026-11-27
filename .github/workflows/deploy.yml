@@ -2,7 +2,7 @@ name: Deploy website
 
 on:
   push:
-    branches: [main]
+    branches: [main, OM--individual2]
   workflow_dispatch:
 
 permissions:
