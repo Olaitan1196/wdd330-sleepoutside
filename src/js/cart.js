@@ -1,4 +1,8 @@
-import { getLocalStorage, setLocalStorage } from "./utils.mjs";
+import {
+  getLocalStorage,
+  setLocalStorage,
+  loadHeaderFooter,
+} from "./utils.mjs";
 
 function renderCartContents() {
   const cartItems = getLocalStorage("so-cart") || [];
@@ -37,6 +41,8 @@ function cartItemTemplate(item) {
 }
 
 renderCartContents();
+
+loadHeaderFooter();
 
 document.querySelector(".product-list").addEventListener("click", (e) => {
   if (e.target.classList.contains("remove")) {

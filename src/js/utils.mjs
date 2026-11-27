@@ -43,3 +43,62 @@ export function setClick(selector, callback) {
   });
   qs(selector).addEventListener("click", callback);
 }
+
+// put ONE template (not a list) inside a parent element
+export function renderWithTemplate(template, parentElement, data, callback) {
+  parentElement.innerHTML = template;
+
+  // only run the callback if one was given
+  if (callback) {
+    callback(data);
+  }
+}
+
+// go and fetch an html file, and bring back its text
+export async function loadTemplate(path) {
+  const response = await fetch(path);
+
+  if (!response.ok) {
+    throw new Error(`Could not load template: ${path}`);
+  }
+
+  return await response.text();
+}
+
+// fix the links and the logo so they work on GitHub Pages too
+function fixHeaderLinks(header) {
+  const base = import.meta.env.BASE_URL;
+
+  const logo = header.querySelector("[data-asset]");
+  const homeLink = header.querySelector("[data-nav='home']");
+  const cartLink = header.querySelector("[data-nav='cart']");
+
+  if (logo) {
+    logo.src = `${base}${logo.dataset.asset}`;
+  }
+  if (homeLink) {
+    homeLink.href = `${base}index.html`;
+  }
+  if (cartLink) {
+    cartLink.href = `${base}cart/index.html`;
+  }
+}
+
+// load the header and footer into any page that has the two empty shells
+export async function loadHeaderFooter() {
+  const base = import.meta.env.BASE_URL;
+
+  const headerTemplate = await loadTemplate(`${base}partials/header.html`);
+  const footerTemplate = await loadTemplate(`${base}partials/footer.html`);
+
+  const headerElement = qs("#main-header");
+  const footerElement = qs("#main-footer");
+
+  renderWithTemplate(
+    headerTemplate,
+    headerElement,
+    headerElement,
+    fixHeaderLinks
+  );
+  renderWithTemplate(footerTemplate, footerElement);
+}
