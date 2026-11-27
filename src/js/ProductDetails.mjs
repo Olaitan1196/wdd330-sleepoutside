@@ -44,7 +44,19 @@ export default class ProductDetails {
       cart = [savedCart];
     }
 
-    cart.push(this.product);
+    // is this product already in the cart?
+    const existingItem = cart.find(
+      (item) => String(item.Id) === String(this.product.Id)
+    );
+
+    if (existingItem) {
+      // already there: do NOT add it again, just add one to its quantity
+      existingItem.quantity = (existingItem.quantity || 1) + 1;
+    } else {
+      // new product: add it with a quantity of 1
+      cart.push({ ...this.product, quantity: 1 });
+    }
+
     setLocalStorage("so-cart", cart);
   }
 
