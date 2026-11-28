@@ -89,7 +89,7 @@ export default class CheckoutProcess {
     orderTotalElement.innerText = `$${this.orderTotal.toFixed(2)}`;
   }
 
-  // NEW: builds the order object and sends it to the server
+  // builds the order object and sends it to the server
   async checkout(form) {
     // make sure the totals are current, even if the zip field never lost focus
     this.calculateOrderTotal();
@@ -101,6 +101,11 @@ export default class CheckoutProcess {
     order.shipping = this.shipping;
     order.items = packageItems(this.list);
 
-    return await services.checkout(order);
+    try {
+      const response = await services.checkout(order);
+      console.log("Server response:", response);
+    } catch (err) {
+      console.log("Checkout failed:", err.message);
+    }
   }
 }

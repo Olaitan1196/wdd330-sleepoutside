@@ -10,16 +10,10 @@ myCheckout.init();
 document
   .querySelector("#zip")
   .addEventListener("blur", myCheckout.calculateOrderTotal.bind(myCheckout));
-  // when the form is submitted, build the order and send it to the server
+// when the form is submitted, build the order and send it to the server
 document
   .querySelector("#checkout-form")
-  .addEventListener("submit", async (e) => {
+  .addEventListener("submit", (e) => {
     e.preventDefault(); // stop the browser from reloading the page
-
-    try {
-      const response = await myCheckout.checkout(e.target);
-      console.log("Server response:", response);
-    } catch (err) {
-      console.log("Checkout error:", err);
-    }
+    myCheckout.checkout(e.target);
   });
