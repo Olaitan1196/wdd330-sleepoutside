@@ -354,3 +354,9 @@ footer {
   font-weight: bold;
   padding: 0 0.5rem;
 }
+
+.alert--success {
+  background-color: #e8f5e9;
+  color: #1b5e20;
+  border-color: #a5d6a7;
+}

@@ -104,12 +104,15 @@ export async function loadHeaderFooter() {
 }
 
 // show a dismissible message at the top of the main element
-export function alertMessage(message, scroll = true) {
+export function alertMessage(message, scroll = true, type = "error") {
   // remove any older alerts so they don't pile up
   document.querySelectorAll(".alert").forEach((a) => a.remove());
 
   const alert = document.createElement("div");
   alert.classList.add("alert");
+  if (type === "success") {
+    alert.classList.add("alert--success");
+  }
 
   const text = document.createElement("p");
   text.textContent = message;

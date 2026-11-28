@@ -1,4 +1,4 @@
-import { setLocalStorage } from "./utils.mjs";
+import { setLocalStorage, alertMessage } from "./utils.mjs";
 
 // returns discount info only when the final price is below the suggested retail price
 function getDiscount(product) {
@@ -58,6 +58,9 @@ export default class ProductDetails {
     }
 
     setLocalStorage("so-cart", cart);
+
+    // let the user know it worked (false = don't scroll, they're looking at the product)
+    alertMessage(`${this.product.NameWithoutBrand} added to cart`, false, "success");
   }
 
   renderProductDetails() {
