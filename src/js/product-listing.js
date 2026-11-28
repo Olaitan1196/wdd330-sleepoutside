@@ -1,4 +1,4 @@
-import ProductData from "./ProductData.mjs";
+import ExternalServices from "./ExternalServices.mjs";
 import ProductList from "./ProductList.mjs";
 import { qs, getParam, loadHeaderFooter } from "./utils.mjs";
 
@@ -13,7 +13,7 @@ const categoryName = category
 
 qs(".products h2").textContent = `Top Products: ${categoryName}`;
 
-const dataSource = new ProductData();
+const dataSource = new ExternalServices();
 const listElement = qs(".product-list");
 const myList = new ProductList(category, dataSource, listElement);
 myList.init();
