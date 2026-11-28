@@ -20,26 +20,69 @@
         <h2>Review & Place your Order</h2>
 
         <form id="checkout-form">
-          <fieldset>
+                    <fieldset>
             <legend>Shipping</legend>
 
             <label for="fname">First Name</label>
-            <input type="text" id="fname" name="fname" required />
+            <input
+              type="text"
+              id="fname"
+              name="fname"
+              required
+              autocomplete="given-name"
+            />
 
             <label for="lname">Last Name</label>
-            <input type="text" id="lname" name="lname" required />
+            <input
+              type="text"
+              id="lname"
+              name="lname"
+              required
+              autocomplete="family-name"
+            />
 
             <label for="street">Street Address</label>
-            <input type="text" id="street" name="street" required />
+            <input
+              type="text"
+              id="street"
+              name="street"
+              required
+              autocomplete="street-address"
+            />
 
             <label for="city">City</label>
-            <input type="text" id="city" name="city" required />
+            <input
+              type="text"
+              id="city"
+              name="city"
+              required
+              autocomplete="address-level2"
+            />
 
             <label for="state">State</label>
-            <input type="text" id="state" name="state" required />
+            <input
+              type="text"
+              id="state"
+              name="state"
+              required
+              maxlength="2"
+              pattern="[A-Za-z]{2}"
+              title="Enter the 2-letter state code, for example ID"
+              autocomplete="address-level1"
+            />
 
             <label for="zip">Zip Code</label>
-            <input type="text" id="zip" name="zip" required />
+            <input
+              type="text"
+              id="zip"
+              name="zip"
+              required
+              inputmode="numeric"
+              maxlength="5"
+              pattern="[0-9]{5}"
+              title="Enter a 5-digit zip code, for example 83440"
+              autocomplete="postal-code"
+            />
           </fieldset>
 
           <fieldset>
@@ -51,6 +94,11 @@
               id="cardNumber"
               name="cardNumber"
               required
+              inputmode="numeric"
+              maxlength="16"
+              pattern="[0-9]{16}"
+              title="Enter the 16 digits of your card number, with no spaces"
+              autocomplete="cc-number"
             />
 
             <label for="expiration">Expiration Date</label>
@@ -59,10 +107,25 @@
               id="expiration"
               name="expiration"
               required
+              placeholder="MM/YY"
+              maxlength="5"
+              pattern="(0?[1-9]|1[0-2])/[0-9]{2}"
+              title="Enter the expiration as MM/YY, for example 12/30"
+              autocomplete="cc-exp"
             />
 
             <label for="code">Security Code</label>
-            <input type="text" id="code" name="code" required />
+            <input
+              type="text"
+              id="code"
+              name="code"
+              required
+              inputmode="numeric"
+              maxlength="4"
+              pattern="[0-9]{3,4}"
+              title="Enter the 3 or 4 digit security code"
+              autocomplete="cc-csc"
+            />
           </fieldset>
 
           <fieldset class="order-summary">
