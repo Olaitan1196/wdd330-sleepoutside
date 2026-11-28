@@ -1,4 +1,4 @@
-import { getLocalStorage } from "./utils.mjs";
+import { getLocalStorage, alertMessage } from "./utils.mjs";
 import ExternalServices from "./ExternalServices.mjs"; // NEW
 
 const services = new ExternalServices(); // NEW
@@ -110,6 +110,15 @@ export default class CheckoutProcess {
       window.location.href = `${import.meta.env.BASE_URL}checkout/success.html`;
     } catch (err) {
       console.log("Checkout failed:", err.message);
+
+      // the server sends an object like { cardNumber: "Invalid Card Number" }
+      // so show each of its messages. Anything else (e.g. no network) gets a general message.
+      const details =
+        err.message && typeof err.message === "object"
+          ? Object.values(err.message).join(". ")
+          : "Something went wrong. Please try again.";
+
+      alertMessage(details);
     }
   }
 }

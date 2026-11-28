@@ -330,3 +330,27 @@ footer {
     grid-template-columns: repeat(4, 1fr);
   }
 }
+
+/* alert messages (utils.mjs alertMessage) */
+.alert {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  background-color: #fdecea;
+  color: #7a1f16;
+  border: 1px solid #e0a39b;
+  border-radius: 4px;
+  padding: 0.5rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.alert p {
+  margin: 0;
+}
+
+.alert__close {
+  cursor: pointer;
+  font-weight: bold;
+  padding: 0 0.5rem;
+}

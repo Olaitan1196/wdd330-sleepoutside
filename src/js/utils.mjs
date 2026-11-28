@@ -102,3 +102,30 @@ export async function loadHeaderFooter() {
   );
   renderWithTemplate(footerTemplate, footerElement);
 }
+
+// show a dismissible message at the top of the main element
+export function alertMessage(message, scroll = true) {
+  // remove any older alerts so they don't pile up
+  document.querySelectorAll(".alert").forEach((a) => a.remove());
+
+  const alert = document.createElement("div");
+  alert.classList.add("alert");
+
+  const text = document.createElement("p");
+  text.textContent = message;
+
+  const close = document.createElement("span");
+  close.classList.add("alert__close");
+  close.textContent = "X";
+  close.addEventListener("click", () => alert.remove());
+
+  alert.append(text, close);
+
+  // put it at the top of <main>
+  document.querySelector("main").prepend(alert);
+
+  // checkout form is long on phones, so bring the user back to the top
+  if (scroll) {
+    window.scrollTo(0, 0);
+  }
+}
