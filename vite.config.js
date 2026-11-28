@@ -14,6 +14,7 @@ build: {
       success: resolve(__dirname, "src/checkout/success.html"),
       product: resolve(__dirname, "src/product_pages/index.html"),
       listing: resolve(__dirname, "src/product_listing/index.html"),
+      signup: resolve(__dirname, "src/signup/index.html"),
     },
   },
 },
