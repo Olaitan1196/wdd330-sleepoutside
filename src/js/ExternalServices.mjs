@@ -1,6 +1,7 @@
 const baseURL = import.meta.env.VITE_SERVER_URL;
 
 const checkoutURL = "https://wdd330-backend-osp8.onrender.com/checkout";
+const usersURL = "https://wdd330-backend-osp8.onrender.com/users";
 
 async function convertToJson(res) {
   const data = await res.json();
@@ -26,7 +27,20 @@ export default class ExternalServices {
     return data.Result;
   }
 
-    // send an order to the server
+    // create a new customer account
+  async registerUser(user) {
+    const options = {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(user),
+    };
+    const response = await fetch(usersURL, options);
+    return await convertToJson(response);
+  }
+
+  // send an order to the server
   async checkout(order) {
     const options = {
       method: "POST",
