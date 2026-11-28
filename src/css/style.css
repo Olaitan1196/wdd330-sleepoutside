@@ -290,6 +290,27 @@ footer {
   padding: 1em;
 }
 
+/* Header links: sign up + cart grouped on the right */
+.header-links {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.header-links .cart {
+  padding-top: 0;
+}
+
+.signup-link {
+  font-size: var(--small-font);
+  color: var(--font-body);
+  text-decoration: none;
+}
+
+.signup-link:hover {
+  text-decoration: underline;
+}
+
 .hide {
   display: none;
 }
@@ -360,3 +381,5 @@ footer {
   color: #1b5e20;
   border-color: #a5d6a7;
 }
+
+

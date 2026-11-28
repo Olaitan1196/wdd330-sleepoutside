@@ -72,6 +72,7 @@ function fixHeaderLinks(header) {
   const logo = header.querySelector("[data-asset]");
   const homeLink = header.querySelector("[data-nav='home']");
   const cartLink = header.querySelector("[data-nav='cart']");
+  const signupLink = header.querySelector("[data-nav='signup']");
 
   if (logo) {
     logo.src = `${base}${logo.dataset.asset}`;
@@ -81,6 +82,9 @@ function fixHeaderLinks(header) {
   }
   if (cartLink) {
     cartLink.href = `${base}cart/index.html`;
+  }
+  if (signupLink) {
+    signupLink.href = `${base}signup/index.html`;
   }
 }
 
