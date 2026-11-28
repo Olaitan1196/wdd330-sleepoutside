@@ -16,7 +16,7 @@ function renderCartContents() {
   if (cartItems.length > 0) {
     let total = 0;
     cartItems.forEach((item) => {
-      total += item.FinalPrice;
+      total += item.FinalPrice * (item.quantity || 1);
     });
     document.querySelector(".cart-total").textContent =
       `Total: $${total.toFixed(2)}`;
