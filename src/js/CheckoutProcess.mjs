@@ -104,6 +104,10 @@ export default class CheckoutProcess {
     try {
       const response = await services.checkout(order);
       console.log("Server response:", response);
+
+      // the order worked: empty the cart, then go to the success page
+      localStorage.removeItem(this.key);
+      window.location.href = `${import.meta.env.BASE_URL}checkout/success.html`;
     } catch (err) {
       console.log("Checkout failed:", err.message);
     }
